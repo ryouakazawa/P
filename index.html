@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heart Surprise</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f8f8f8;
+    font-family: Arial, sans-serif;
+}
+
+/* HEART BUTTON */
+.heart {
+    width: 180px;
+    height: 160px;
+    background: #ff3b5c;
+    position: relative;
+    transform: rotate(-45deg);
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: transform 0.2s ease, opacity 0.4s ease;
+}
+
+.heart:active {
+    transform: rotate(-45deg) scale(0.95);
+}
+
+/* heart curves */
+.heart::before,
+.heart::after {
+    content: "";
+    width: 180px;
+    height: 160px;
+    background: #ff3b5c;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart::before {
+    top: -90px;
+    left: 0;
+}
+
+.heart::after {
+    left: 90px;
+    top: 0;
+}
+
+/* text inside heart */
+.heart span {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform: rotate(45deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    z-index: 2;
+}
+
+/* CONTENT */
+.container {
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.flower, .letter {
+    margin-top: 20px;
+    white-space: pre;
+    font-family: monospace;
+    font-size: 8px;
+    line-height: 1.1;
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    max-width: 90vw;
+    overflow-x: auto;
+}
+
+.letter {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    text-align: left;
+    line-height: 1.5;
+}
+
+@media (min-width: 500px) {
+    .flower { font-size: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEART -->
+    <div class="heart" onclick="start()">
+        <span>Tap me</span>
+    </div>
+
+    <!-- CONTENT -->
+    <div id="flower" class="flower hidden"></div>
+    <div id="letter" class="letter hidden"></div>
+
+</div>
+
+<script>
+const asciiFlower = `
+──────────────▒█████▓░
+────────────██▓░░░░░░█▓▓▓█
+──────────██░░░░██▓▓▓██░░░██
+────────▒█░░░▒░██▒░░░░██░░░█░
+────────█░░░███▓▓███░░░██░░░█
+───────██▒██░██░░░██░░░██░░░█
+──────▓█░░██░██░░░▓█▒░░██░░░█
+─────██░░░███░░██░░██░░██░░░██
+───██▓█░░██▒██▓███▓█░░██░░░██▒█─█
+──██░██░░▒███▓▒░░██░▒███░░▓█░░█─██
+─██░░██░░░█▒░░▒░░█░████░░▓█▒░░██▒█░
+─█░░░███░░░█░░░░█░██░█░░▒█░░░░▓█▒██
+█▓░░█▓░███░▒█░░░███░░█░░█░░░░░██▒██
+█░░░█▓░▒██████▓██░░▓█░░▒░░▓░░░█▒█▒█
+█░░░░███░░░▒▒▒░░░██░█░░░░░░░░███▒█▓
+█▒░░░░████░░░░░███░░█░░░░░░░███▒██
+─█░░░░░░████████░░░░█░░░░░░▒█▓▓█
+──█░░░░░░░░░░▓░░░░░░▒█░░░░████
+───██████████▓░██░░░░░██░████
+────────────██▓████░░████▒▒██──░
+───────────█░░░████████▒▒▒▒█▓░██
+──────────█░░░█▓────██▓▓███▓▓██
+──────────█░▓█────────────▓█▓▓█
+───────────██────────────────██▓█░
+──────────────────────────█████▓█░
+────────────────────────────░▒██▓█─▒█
+────────────────────────────────█▓██▒
+─────────────────────────────────█▓█▒
+─────────────────────────────────▒█▓█
+──────────────────────────────────█▓██
+────────────────────────────────░███▓█░
+───────────────────────────────────██▓█
+────────────────────────────────────░█▓█
+`;
+
+const letterText = `
+
+P is for PANALANGIN!
+
+Hi Czin,
+
+I made this for you.
+
+Not just something you read,
+but something you feel.
+
+I know I don’t always get things right,
+but I’m trying. For real.
+
+And I choose you. Please listen to the song and
+imagine me singing this to you in perfect tune 
+since I suck at it irl hahaha. I love you!
+
+Always.
+
+-Mac
+`;
+
+function start() {
+    const heart = document.querySelector('.heart');
+    const flower = document.getElementById('flower');
+    const letter = document.getElementById('letter');
+
+    heart.style.opacity = "0";
+    setTimeout(() => heart.style.display = "none", 400);
+
+    setTimeout(() => {
+        flower.classList.remove("hidden");
+        typeWriter(asciiFlower, flower, 0, () => {
+            letter.classList.remove("hidden");
+            typeWriter(letterText, letter, 0, () => {
+                setTimeout(() => {
+                    window.location.href = "https://www.youtube.com/watch?v=3bWynDxvnQY";
+                }, 10000);
+            });
+        });
+    }, 500);
+}
+
+function typeWriter(text, el, i, done) {
+    if (i < text.length) {
+        el.textContent += text[i];
+        setTimeout(() => typeWriter(text, el, i + 1, done), 5);
+    } else if (done) done();
+}
+</script>
+
+</body>
+</html>
